@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import Header  from "@/components/header/Header";
 import Sidebar from "@/components/sidebar/Sidebar";
 import StatsBar from "@/components/dashboard/StatsBar";
@@ -19,11 +20,20 @@ const MapContainer = dynamic(() => import("@/components/map/MapContainer"), {
 });
 
 export default function Home() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", background: "var(--bg)" }}>
-      <Header />
-      <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-        <Sidebar />
+    <div className="flex flex-col h-screen overflow-hidden" style={{ background: "var(--bg)" }}>
+      <Header onToggleSidebar={() => setSidebarOpen(p => !p)} sidebarOpen={sidebarOpen} />
+      <div className="flex flex-1 overflow-hidden relative">
+        {/* Mobile overlay backdrop */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/50 z-40 md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+        <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main style={{ flex: 1, position: "relative", overflow: "hidden" }}>
           <MapContainer />
         </main>

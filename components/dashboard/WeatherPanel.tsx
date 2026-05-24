@@ -9,9 +9,13 @@ export default function WeatherPanel() {
   const { current, forecast } = activeWeather;
 
   return (
-    <div style={{ position: "absolute", bottom: 48, right: 12, width: 280, zIndex: 1000,
-      background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12,
-      boxShadow: "0 8px 32px rgba(0,0,0,0.7)", animation: "fadeIn .3s ease" }}>
+    <div
+      className="absolute bottom-12 right-2 sm:bottom-12 sm:right-3 w-[260px] sm:w-[280px] z-[1000]"
+      style={{
+        background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 12,
+        boxShadow: "0 8px 32px rgba(0,0,0,0.7)", animation: "fadeIn .3s ease",
+      }}
+    >
       {/* Header */}
       <div style={{ padding: "12px 14px 10px", borderBottom: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
@@ -53,7 +57,7 @@ export default function WeatherPanel() {
             <Tooltip
               contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 11, color: "var(--text)" }}
               labelFormatter={(d) => new Date(d).toLocaleDateString()}
-              formatter={(v: any, name: string) => [name === "maxTemp" ? `${v}°C` : `${v}mm`, name === "maxTemp" ? "Max Temp" : "Rain"]} />
+              formatter={(v: unknown, name: string) => [name === "maxTemp" ? `${v}°C` : `${v}mm`, name === "maxTemp" ? "Max Temp" : "Rain"]} />
             <Bar dataKey="maxTemp" fill="#3b82f6" radius={[3,3,0,0]} />
             <Bar dataKey="precipitation" fill="#38bdf8" radius={[3,3,0,0]} opacity={0.6} />
           </BarChart>
