@@ -11,12 +11,12 @@
 /build
 
 # Environment Variables (SENSITIVE DATA - NEVER PUSH)
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.env.local
+# .env
+# .env.local
+# .env.development.local
+# .env.test.local
+# .env.production.local
+# *.env.local
 
 # Vercel Deployment Configurations
 .vercel
