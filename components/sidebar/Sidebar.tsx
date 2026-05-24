@@ -1,5 +1,5 @@
 "use client";
-import { Satellite, Flame, Wind, Leaf, CloudRain } from "lucide-react";
+import { Satellite, Flame, Wind, Leaf, CloudRain, X } from "lucide-react";
 import { useMapStore } from "@/lib/store";
 import type { LayerState } from "@/types";
 import { CATEGORY_COLOR } from "@/lib/colors";
@@ -12,14 +12,37 @@ const LAYERS: { key: keyof LayerState; label: string; icon: React.ReactNode; col
   { key: "weather",    label: "Weather",       icon: <CloudRain size={13} />,color: "#64748b", source: "Click map" },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export default function Sidebar({ open, onClose }: SidebarProps) {
   const { layers, toggleLayer, selectedDate, setDate } = useMapStore();
 
   return (
-    <aside style={{ width: 200, background: "var(--surface)", borderRight: "1px solid var(--border)", display: "flex", flexDirection: "column", flexShrink: 0, zIndex: 40, overflowY: "auto" }}>
+    <aside
+      className={`
+        fixed top-12 left-0 bottom-0 z-50 w-[220px] overflow-y-auto
+        transition-transform duration-300 ease-in-out
+        md:relative md:top-0 md:z-auto md:flex-shrink-0
+        ${open ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}
+      style={{ background: "var(--surface)", borderRight: "1px solid var(--border)" }}
+    >
+      {/* Mobile close button */}
+      <div className="flex items-center justify-between p-2 md:hidden" style={{ borderBottom: "1px solid var(--border)" }}>
+        <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 10, color: "var(--sub)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          Layers
+        </span>
+        <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--sub)", padding: 4 }}>
+          <X size={16} />
+        </button>
+      </div>
+
       {/* Layers */}
       <div style={{ padding: "12px 12px 8px" }}>
-        <p style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 9, color: "var(--sub)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>Layers</p>
+        <p className="hidden md:block" style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 9, color: "var(--sub)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>Layers</p>
         {LAYERS.map((l) => (
           <button key={l.key} onClick={() => toggleLayer(l.key)}
             style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px", borderRadius: 8, marginBottom: 2, cursor: "pointer",
